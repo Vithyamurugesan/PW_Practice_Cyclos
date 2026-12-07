@@ -1,48 +1,60 @@
-// import {Before,After,BeforeAll,AfterAll,Status} from "@cucumber/cucumber";
-// import {chromium,Browser} from "@playwright/test";
-// import {CustomWorld} from "../world/CustomWorld";
-// import "../utils/Env";
 
-// import {logger} from "../utils/Logger";
-// import {LoginPage} from "../pages/LoginPage";
-// //import {RegisterPage} from "../pages/RegisterPage";
+const { logger } = require('../utils/logger');
 
-// let browser:Browser;
-// BeforeAll(async()=>{
-//        logger.info("Launching Browser")
-//        browser=await chromium.launch({headless:false});
-// });
+function registerHooks(test) {
 
-// Before(async function(this:CustomWorld,scenario){
-//     logger.info(`Starting scenario:${scenario.pickle.name}`);
+    // Runs before all test cases
+    test.beforeAll(async () => {
 
-//     browser=browser;
-//     this.context=await browser.newContext();
-//     this.page=await this.context.newPage();
-//     this.loginPage=new LoginPage(this.page);
-//     //this.registerPage=new RegisterPage(this.page);
+        logger.info('Starting Cyclos Automation Execution');
 
-// });
+    });
 
-// After(async function (this: CustomWorld, scenario) {
+    // Runs before every test case
+    test.beforeEach(async ({ basePage }, testInfo) => {
 
-//     console.log(scenario.result?.status);
+        logger.info(`Starting Test: ${testInfo.title}`);
 
-//     if (scenario.result?.status === Status.FAILED) {
-//         const path = `reports/screenshots/${Date.now()}.png`;
-//         await this.page.screenshot({ path });
+        await basePage.navigateToHomePage();
 
-//         logger.error(`Scenario FAILED: ${scenario.pickle.name}`);
-//         logger.error(`Screenshot saved: ${path}`);
-//     } else {
-//         logger.info(`Scenario PASSED: ${scenario.pickle.name}`);
-//     }
+    });
 
-//     await this.page.close();
-//     await this.context.close();
-// });
+    // Runs after every test case
 
-// AfterAll(async()=>{
-//     logger.info("Closing Browsers"); 
-//     await browser.close();
-// });
+    test.afterEach(async ({ page }, testInfo) => {
+
+        if (testInfo.status !== testInfo.expectedStatus) {
+
+            logger.error(`Test FAILED: ${testInfo.title}`);
+
+            // Take screenshot only if page is still open
+            if (!page.isClosed()) {
+
+                const screenshotPath = testInfo.outputPath('failure.png');
+
+                await page.screenshot({
+                    path: screenshotPath,
+                    fullPage: true
+                });
+
+                logger.error(`Screenshot saved: ${screenshotPath}`);
+            }
+
+        } else {
+
+            logger.info(`Test PASSED: ${testInfo.title}`);
+
+        }
+
+    });
+
+    // Runs after all test cases
+    test.afterAll(async () => {
+
+        logger.info('Completed Cyclos Automation Execution');
+
+    });
+
+}
+
+module.exports = { registerHooks };

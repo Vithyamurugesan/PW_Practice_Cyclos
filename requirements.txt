@@ -1,6 +1,0 @@
-@playwright/test
-exceljs
-winston
-dotenv
-allure-playwright
-allure-commandline

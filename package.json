@@ -26,5 +26,16 @@
     "dotenv": "^18.0.10",
     "exceljs": "^4.4.0",
     "winston": "^3.19.0"
-  }
+  },
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vithyamurugesan/PW_Practice_Cyclos.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Vithyamurugesan/PW_Practice_Cyclos/issues"
+  },
+  "homepage": "https://github.com/Vithyamurugesan/PW_Practice_Cyclos#readme"
 }

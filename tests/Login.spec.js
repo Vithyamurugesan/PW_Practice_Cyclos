@@ -14,7 +14,7 @@ test('TC01 - Verify Login with Valid Credentials', async ({
     loginActions
 }) => {
 
-    const data = await getExcelData('Sheet1', 'TestCaseID', 'TC01');
+    const data = await getExcelData('Login', 'TestCaseID', 'TC01');
 
     await test.step('Perform Login', async () => {
 
